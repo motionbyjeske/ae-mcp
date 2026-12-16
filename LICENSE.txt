@@ -1,0 +1,84 @@
+MOTION BY JESKE AE MCP - LICENSE
+November 2026
+
+Made by Jeske Renzenbrink, trading as Motion by Jeske
+Sint Willebrord, the Netherlands - KvK 42201770
+Website: https://motionbyjeske.nl
+Contact: contact@motionbyjeske.nl
+
+Thank you for downloading the Motion By Jeske AE MCP. It is free, and I want to
+keep it that way. This license explains what you can and can't do with it.
+"The software" means everything in the download: the .mcpb file, the After
+Effects panel, the tools, the build guide and all other files.
+
+
+1. WHAT YOU CAN DO
+
+- Install and use the software on your own computers.
+- Use it for personal and commercial work.
+- Everything you make with it is yours. The comps, animations and videos you
+  build with the software belong to you. You don't need to credit me
+  (but if you want to, I'd love that).
+
+
+2. WHAT YOU CAN'T DO
+
+- Share, upload or pass on the software or its files to other people,
+  for free or paid. Not on websites, forums, Discord, Google Drive,
+  file-sharing sites or anywhere else. Send people to
+  https://motionbyjeske.nl so they can download their own copy.
+- Sell or resell the software or any part of it, also not as part of
+  a bundle, template, course or other product.
+- Claim the software or any part of it as your own work.
+- Use the code, the panel, the tools or the build guide (or changed
+  versions of them) in your own products, scripts, plugins or MCPs.
+- Change, unpack or copy the software to make your own version of it
+  and share or sell that.
+- Remove or change this license or my name from the files.
+
+
+3. ONE PERSON
+
+This license is for the person who downloads the software. If your team or
+studio wants to use it, each person can download their own free copy at
+https://motionbyjeske.nl.
+
+
+4. OTHER PARTS
+
+The software uses some open-source parts made by other people (for example
+the Model Context Protocol SDK and Zod). Those parts keep their own licenses,
+which are included with them. This license covers my own work.
+
+The software is not made by, or connected to, Adobe or Anthropic.
+After Effects is a trademark of Adobe. Claude is a trademark of Anthropic.
+
+
+5. NO GUARANTEE
+
+The software is free and given "as is". I test it and do my best to keep it
+working, but I can't promise it works on every computer, with every After
+Effects version, or without mistakes. Always save your project and keep
+backups. I am not responsible for lost work, damaged projects or other
+problems that come from using the software, as far as the law allows.
+
+Claude uses the messages of your own Claude plan. Any costs for Claude or
+After Effects are your own.
+
+
+6. UPDATES AND ENDING
+
+New versions follow this license too, unless they come with a new one.
+If you break this license, you are no longer allowed to use the software,
+and you need to delete it.
+
+
+7. LAW
+
+Dutch law applies to this license.
+
+
+Questions? Mail me at contact@motionbyjeske.nl or visit
+https://motionbyjeske.nl/contact
+
+(c) 2026 Motion by Jeske - Jeske Renzenbrink. All rights reserved.

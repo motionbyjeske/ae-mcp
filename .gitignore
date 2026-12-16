@@ -1,0 +1,8 @@
+# Only the README, license and assets are public.
+# The .mcpb goes on a GitHub Release, never in the repo.
+_upload_to_release/
+*.mcpb
+_src/
+*.command
+PUBLISH_CHECKLIST.md
+.DS_Store
