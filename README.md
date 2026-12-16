@@ -1,103 +1,113 @@
-# Motion By Jeske - AE MCP
+<p align="center">
+  <img src="assets/banner.png" alt="AE MCP by Motion By Jeske - your AI, working inside After Effects" width="100%">
+</p>
 
-Let your AI app (Claude, Cursor, VS Code, Windsurf and more) work inside After Effects. It builds real, editable layers and plain keyframes, and checks its own work with preview pictures.
+<p align="center">
+  <a href="../../releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD-free-6B7A00?style=for-the-badge&labelColor=10130A" alt="Download free"></a>
+  <a href="https://www.npmjs.com/package/@motionby-jeske/ae-mcp"><img src="https://img.shields.io/npm/v/@motionby-jeske/ae-mcp?style=for-the-badge&labelColor=10130A&color=6B7A00&label=npm" alt="npm version"></a>
+  <a href="https://motionbyjeske.nl"><img src="https://img.shields.io/badge/WEBSITE-motionbyjeske.nl-6B7A00?style=for-the-badge&labelColor=10130A" alt="Website"></a>
+</p>
 
-Free tool by Motion By Jeske - https://motionbyjeske.nl
-Needs: After Effects 2024 or newer, Mac or Windows.
+<p align="center">
+  <b>Let your AI app (Claude, Cursor, VS Code, Windsurf and more) work inside After Effects.</b><br>
+  It builds real, editable layers with plain keyframes, and checks its own work with preview pictures.<br>
+  <sub>Free tool by <a href="https://motionbyjeske.nl">Motion By Jeske</a> · After Effects 2024 or newer · Mac and Windows</sub>
+</p>
+
+<p align="center">
+  <a href="#install">Install</a> &nbsp;·&nbsp; <a href="#your-first-build">First build</a> &nbsp;·&nbsp; <a href="#updates">Updates</a> &nbsp;·&nbsp; <a href="#something-not-working">Help</a> &nbsp;·&nbsp; <a href="#license">License</a>
+</p>
+
+<p align="center">
+  <img src="assets/features.png" alt="Build, Animate, Check, Stay in control" width="100%">
+</p>
+
+## See it work
+
+You type what you want. Your AI builds it in After Effects, and the panel shows every action as it happens.
+
+<p align="center">
+  <img src="assets/panel.gif" alt="An AI app building an animated title in After Effects while the AE MCP panel logs each action" width="720">
+</p>
+
+- **Builds in After Effects.** Comps, text, shapes, solids, effects, masks, track mattes and animations, as normal layers you can keep editing.
+- **Plain keyframes.** Pop-ins, word pops, type-ons, slides, lower thirds, overshoot, elastic and bounce easing, not hidden expressions.
+- **Checks its own work.** Your AI looks at small preview frames and checks alignment before it says it is done.
+- **You stay in control.** Pause with Auto-run, undo with one click (every action is one undo step), run a self-test, or back up your project first.
+- **83 tools** for inspecting, creating, editing, animating, effects, audio, rendering and safety.
 
 ## Install
 
-Pick the one that fits your app.
+New to MCP? An MCP is a small helper that lets your AI app control another program, here After Effects. You set it up once, it takes about five minutes.
 
 ### Option A: Claude Desktop (easiest, no terminal)
-1. Open the Claude Desktop app. Double-click `MotionByJeske_AEMCP.mcpb` (or drag it into the Claude window) and click **Install**.
-2. In After Effects: **Settings > Scripting & Expressions > "Allow Scripts to Write Files and Access Network"** - turn it ON. (On Windows: Edit > Preferences.)
-3. Restart After Effects. Open **Window > MotionByJeske_AEMCP_Panel.jsx** and drag its tab into your workspace.
+1. Download `MotionByJeske_AEMCP.mcpb` from the [latest release](../../releases/latest).
+2. Open Claude Desktop. Double-click the file (or drag it into the Claude window) and click **Install**.
+3. Do the two After Effects steps below.
 
-Mint dot in the panel = connected. Red = your AI app is not running the server (open the app, or restart it).
+### Option B: Cursor, Windsurf, VS Code, Claude Code
+1. Install [Node.js](https://nodejs.org/en) (the LTS version, free, one time). Check with `node -v`: you need v18 or higher.
+2. Open Terminal (Mac: Cmd + Space, type `Terminal`. Windows: Start key, type `cmd`).
+3. Paste the line for your app and press Enter:
 
-### Option B: Cursor, Windsurf, VS Code, Claude Code (npm)
-You need Node.js 18 or newer (https://nodejs.org, LTS). Check with `node -v`.
-
-Run one line in Terminal (Command Prompt on Windows), for your app:
-
-```
+```bash
+# Claude Code
 npx -y @motionby-jeske/ae-mcp@latest configure claude-code
+
+# Cursor
 npx -y @motionby-jeske/ae-mcp@latest configure cursor
+
+# Windsurf
 npx -y @motionby-jeske/ae-mcp@latest configure windsurf
+
+# VS Code
 npx -y @motionby-jeske/ae-mcp@latest configure vscode
 ```
+Use only the line for the app you use.
 
-Then:
-1. Turn on the After Effects scripting setting (step 2 above).
-2. Fully quit and reopen After Effects and your AI app. The panel installs itself.
-3. Open **Window > MotionByJeske_AEMCP_Panel.jsx** in After Effects.
+### In After Effects (both options)
+1. Open **Settings > Scripting & Expressions** (Windows: Edit > Preferences) and turn on **Allow Scripts to Write Files and Access Network**.
+2. Fully quit and reopen After Effects and your AI app, then open **Window > MotionByJeske_AEMCP_Panel.jsx** and drag the tab into your workspace.
 
-Per app:
-- **Cursor:** Settings > MCP should show `motionbyjeske-ae`.
-- **Windsurf:** press Refresh in the MCP panel.
-- **VS Code:** open Copilot Chat in Agent mode, run "MCP: List Servers", then "Start Server".
-- **Claude Code:** start a new session and type `/mcp`.
+A **mint dot** in the panel means connected. A **red dot** means your AI app is not running the server yet: open the app, or restart it.
 
-Options (add at the end of the line):
-- `--no-images` - if your app does not show preview pictures. The pictures are saved as files and your AI gets the file location.
-- `--compact` or `--full` - Cursor, Windsurf and VS Code get a short tool list by default, because they limit how many tools are allowed. Your AI reaches the rest through one extra tool (`ae_do`). Claude Code gets all tools.
-
-If the panel is missing in After Effects, run `npx -y @motionby-jeske/ae-mcp@latest install-panel`.
+Panel missing? Run:
+```bash
+npx -y @motionby-jeske/ae-mcp@latest install-panel
+```
 
 ## Your first build
-Open a new chat and ask in your own words, for example:
-- "Make a 1080p comp, 5 seconds, with the title 'Summer Sale' popping in word by word."
-- "Add a lower third with my name and 'Video Editor', in olive green."
-- "Make a ball hop over the title, then check if everything is centered."
-- "Turn the wiggle on this layer into keyframes."
 
-Tip: "After building, use check_layout and preview_frame to check your work before telling me it's done."
+Open a new chat and ask in your own words:
 
-## The panel
-- **Last action / Show log** - what your AI did, step by step (OK / ERR).
-- **Auto-run** - turn off to pause your AI.
-- **Undo last** - same as Cmd+Z (Ctrl+Z). Every AI action is one undo step.
-- **Backup project** - saves a copy in a `MotionByJeske_Backups` folder next to your .aep (last 25 kept). Save your project once first.
-- **Self-test** - runs every tool on a temporary comp and lists anything that fails.
-- **Reload tools** - loads a tools update right away.
+> Make a 1080p comp, 5 seconds, with the title "Summer Sale" popping in word by word.
+
+> Add a lower third with my name and "Video Editor", in olive green.
+
+> Make a ball hop over the title, then check if everything is centered.
 
 ## Updates
-When there is a new version, your AI tells you and the panel shows **Update now**. Click it, then restart After Effects and your AI app. This works the same in every app.
-If it says "Update failed", download the new file from https://motionbyjeske.nl. For npm installs you can also run the same install line again.
 
-## Tools (83)
-Your AI can use all of these. In compact mode a short list is shown and the rest runs through `ae_do`.
-- **Inspect:** get_project_info, get_comp_info, get_layer_info, check_layout, list_properties, get_property, find_layers, list_fonts, list_effects
-- **See:** preview_frame, contact_sheet (several frames in one picture), audit_build
-- **Create:** create_comp, add_text_layer, style_text, add_shape_layer, add_solid, add_null, add_camera, add_light, import_file, build_from_spec, build_from_recording
-- **Edit:** set_layer_props, set_property, align_layer, center_anchor, duplicate_layer, delete_layer, reorder_layer, precompose, split_layer, set_track_matte, add_mask, replace_source, distribute_layers, sequence_layers
-- **Animate (plain keyframes):** set_keyframes, set_ease, get_keyframes, clear_keyframes, delete_keyframe, shift_keyframes, copy_keyframes, animate_preset, animate_layers, stagger_layers, motion_curve, motion_preset, add_text_animator
-- **Expressions (only when you ask):** set_expression, get_expressions, remove_expression, bake_expression (expression to keyframes), add_expression_control, link_properties
-- **Effects and styles:** apply_effect, set_effect_props, remove_effect, list_effect_props, apply_preset (.ffx), add_shape_modifier, set_layer_style
-- **Audio:** set_audio_level, audio_to_keyframes
-- **Comp and render:** set_comp_settings, add_marker, add_to_render_queue
-- **Safety:** undo, save_project, backup_project, list_backups, restore_backup, self_test, check_after_effects, install_status
-- **Speed:** batch (many steps, one call, one undo step)
-- **Other:** run_script, get_build_guide, update_now, ae_tools, ae_do, call_tool
+The AE MCP checks for new versions by itself. When one is available, click **Update** in the panel in After Effects and your tools and panel update themselves. Restart After Effects afterwards.
 
-### HTML to After Effects
-`scripts/MotionByJeske_RecordHTML.py page.html out.json [seconds] [fps] [w] [h]` plays a web page frame by frame and records every element (GSAP, CSS, any JS animation). `build_from_recording` then builds it in After Effects as editable layers with plain keyframes. Needs Python, Playwright and Chrome.
+New versions are listed on the [releases page](../../releases). Watch this repo (Watch > Custom > Releases) to get an email when one is out.
 
 ## Something not working?
-- **Panel not in the Window menu:** restart After Effects once more. Still missing? File > Scripts > Install ScriptUI Panel and pick the panel file.
-- **Red dot:** your AI app is closed or the server is off. Claude Desktop: Settings > Extensions. Other apps: check that `motionbyjeske-ae` is running in the MCP settings.
-- **"npx" not found:** install Node.js first, then open a new Terminal window.
-- **It can't save files or previews:** turn on "Allow Scripts to Write Files and Access Network".
-- **After Effects not responding:** close any pop-up window in After Effects.
 
-## Uninstall
-- Claude Desktop: Settings > Extensions, remove Motion By Jeske AE MCP.
-- Other apps: remove `motionbyjeske-ae` in the app's MCP settings. Claude Code: `claude mcp remove motionbyjeske-ae`.
+- **Panel not in the Window menu:** restart After Effects once more, or use File > Scripts > Install ScriptUI Panel.
+- **Red dot:** your AI app is closed or the server is off.
+- **`npx` not found:** install Node.js first, then open a new Terminal window.
+- **Can't save files or previews:** turn on "Allow Scripts to Write Files and Access Network".
+
+Full install guide and more help: **[motionbyjeske.nl](https://motionbyjeske.nl)** · Questions: contact@motionbyjeske.nl
 
 ## License
-Free for your own personal and commercial work. Please do not share or resell the files. Read `MotionByJeske_AEMCP_License.txt` for details.
 
-Questions? contact@motionbyjeske.nl
+AE MCP is **free to use** for your own personal and commercial work. It is **not open source**: please do not redistribute or resell the files, and send others to the download page instead. This repository only contains the readme and the release downloads, not the source code. See [LICENSE.txt](LICENSE.txt) for the full terms.
 
-Not made by or connected to Adobe or Anthropic. After Effects is a trademark of Adobe. Claude is a trademark of Anthropic.
+<br>
+
+<p align="center">
+  <sub>Made by <a href="https://motionbyjeske.nl"><b>M O T I O N</b> <i>by Jeske.</i></a><br>
+  Not made by or connected to Adobe or Anthropic. After Effects is a trademark of Adobe. Claude is a trademark of Anthropic.</sub>
+</p>
