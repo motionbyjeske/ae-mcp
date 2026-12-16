@@ -34,7 +34,8 @@ You type what you want. Your AI builds it in After Effects, and the panel shows 
 - **Plain keyframes.** Pop-ins, word pops, type-ons, slides, lower thirds, overshoot, elastic and bounce easing, not hidden expressions.
 - **Checks its own work.** Your AI looks at small preview frames and checks alignment before it says it is done.
 - **You stay in control.** Pause with Auto-run, undo with one click (every action is one undo step), run a self-test, or back up your project first.
-- **83 tools** for inspecting, creating, editing, animating, effects, audio, rendering and safety.
+- **156 tools** for inspecting, creating, editing, animating, effects, masks, 3D cameras, looks (glow, vignette, film grain), transitions (push, whip, zoom through, wipe), audio, rendering and safety.
+- **Takes turns.** A lock file keeps two AI apps from sending commands to After Effects at the same time.
 
 ## Install
 
@@ -65,7 +66,7 @@ npx -y @motionby-jeske/ae-mcp@latest configure vscode
 ```
 Use only the line for the app you use.
 
-**Compact or full mode?** All 83 tools are listed individually only in full mode. Cursor, Windsurf and VS Code limit how many tools one server can show, so the lines above set up **compact mode**: about 22 core tools, with the rest reached through one extra tool, `ae_do`. Nothing is missing, it just runs through `ae_do`. Claude Desktop and Claude Code get all 83 directly.
+**Compact or full mode?** All 156 tools are listed individually only in full mode. Cursor, Windsurf and VS Code limit how many tools one server can show, so the lines above set up **compact mode**: about 23 core tools. Your AI switches groups of tools on with `tool_packs`, and can run any tool by name with `ae_do` (`ae_tools` lists them). Nothing is missing. Claude Desktop and Claude Code get all 156 directly.
 
 To list all tools in Cursor, Windsurf or VS Code, add `--full` (some apps may hide tools past their limit):
 
