@@ -65,6 +65,22 @@ npx -y @motionby-jeske/ae-mcp@latest configure vscode
 ```
 Use only the line for the app you use.
 
+**Compact or full mode?** All 83 tools are listed individually only in full mode. Cursor, Windsurf and VS Code limit how many tools one server can show, so the lines above set up **compact mode**: about 22 core tools, with the rest reached through one extra tool, `ae_do`. Nothing is missing, it just runs through `ae_do`. Claude Desktop and Claude Code get all 83 directly.
+
+To list all tools in Cursor, Windsurf or VS Code, add `--full` (some apps may hide tools past their limit):
+
+```bash
+# Cursor
+npx -y @motionby-jeske/ae-mcp@latest configure cursor --full
+
+# Windsurf
+npx -y @motionby-jeske/ae-mcp@latest configure windsurf --full
+
+# VS Code
+npx -y @motionby-jeske/ae-mcp@latest configure vscode --full
+```
+Not sure which mode you are in? Look for `--compact` in your `mcp.json`. Reload your app after switching.
+
 ### In After Effects (both options)
 1. Open **Settings > Scripting & Expressions** (Windows: Edit > Preferences) and turn on **Allow Scripts to Write Files and Access Network**.
 2. Fully quit and reopen After Effects and your AI app, then open **Window > MotionByJeske_AEMCP_Panel.jsx** and drag the tab into your workspace.
