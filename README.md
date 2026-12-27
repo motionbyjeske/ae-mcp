@@ -111,11 +111,26 @@ Did your AI make a film in HTML, CSS, GSAP or WebGL? Bring it into After Effects
 2. `build_from_scene` rebuilds it in After Effects.
 3. `check_film` compares the result with the original film, side by side and with a score.
 
-**What you can edit afterwards:** text (when the font is installed), movements with a few eased keyframes, one null per moving 3D group, panels and buttons as shape layers, glows and shadows as their own layer, moving drawings, counters, and scene wipes as animated masks. Anything After Effects cannot draw the same way stays a picture or a small transparent movie, so the look does not change.
+**What you can edit afterwards:** text (also typing, counters and several lines), movements with a few eased keyframes, one null per moving group, boxes that change size or color, windows and cards with moving content, your own photos and clips, glows, shadows, blur and spotlights, moving drawings, and scene wipes as animated masks. Anything After Effects cannot draw the same way, like a canvas animation, stays a picture or a small movie, so the look does not change.
 
 **What you need:** Node.js, [Playwright](https://playwright.dev) in the film's folder (`npm install playwright`, then `npx playwright install chromium`) and [ffmpeg](https://ffmpeg.org). An HTML film must be playable by time: a `window.seek(seconds)` function, GSAP or CSS animations.
 
-**Good to know:** new in 0.10.0 and tested on a Mac, on pieces of a few seconds. Start with a short piece, not the whole film. WebGL films only work when they are made with the engine this was built for; HTML films work best. Try: "Bring the first 3 seconds of /path/to/film.html into After Effects and check it."
+**Good to know:** tested on a Mac. A 25 second film at 60 fps took about 3.5 minutes to export and half a minute to 2 minutes to build. WebGL films only work when they are made with the engine this was built for; HTML films work best. If a font is not installed, that text stays a picture until you install it and build again.
+
+**Ready-made prompt:** in Claude, pick `convert_film` from the prompts of this MCP, or paste this:
+
+```text
+Turn this film made in code into an editable After Effects project with the Motion By Jeske MCP.
+
+Film: /path/to/the/film/folder
+Save in: a new folder next to it
+
+After Effects is open with an empty project. First call the get_build_guide tool
+and follow its section 3b:
+export_film (whole film), build_from_scene, check_film. Don't read the film's code and don't
+write your own exporter. You may install missing free Google Fonts. Fix only what check_film
+shows as clearly different. Then save the project and tell me what is editable and what is not.
+```
 
 ## Updates
 
