@@ -3,9 +3,9 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><img src="https://img.shields.io/badge/DOWNLOAD-free-6B7A00?style=for-the-badge&labelColor=10130A" alt="Download free"></a>
-  <a href="https://www.npmjs.com/package/@motionby-jeske/ae-mcp"><img src="https://img.shields.io/npm/v/@motionby-jeske/ae-mcp?style=for-the-badge&labelColor=10130A&color=6B7A00&label=npm" alt="npm version"></a>
-  <a href="https://motionbyjeske.nl"><img src="https://img.shields.io/badge/WEBSITE-motionbyjeske.nl-6B7A00?style=for-the-badge&labelColor=10130A" alt="Website"></a>
+  <a href="../../releases/latest"><img src="assets/badge-download.svg" alt="Download free"></a>
+  <a href="https://www.npmjs.com/package/@motionby-jeske/ae-mcp"><img src="assets/badge-npm.svg" alt="Install with npm"></a>
+  <a href="https://motionbyjeske.nl"><img src="assets/badge-website.svg" alt="Website"></a>
 </p>
 
 <p align="center">
