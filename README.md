@@ -34,7 +34,8 @@ You type what you want. Your AI builds it in After Effects, and the panel shows 
 - **Plain keyframes.** Pop-ins, word pops, type-ons, slides, lower thirds, overshoot, elastic and bounce easing, not hidden expressions.
 - **Checks its own work.** Your AI looks at small preview frames and checks alignment before it says it is done.
 - **You stay in control.** Pause with Auto-run, undo with one click (every action is one undo step), run a self-test, or back up your project first.
-- **156 tools** for inspecting, creating, editing, animating, effects, masks, 3D cameras, looks (glow, vignette, film grain), transitions (push, whip, zoom through, wipe), audio, rendering and safety.
+- **159 tools** for inspecting, creating, editing, animating, effects, masks, 3D cameras, looks (glow, vignette, film grain), transitions (push, whip, zoom through, wipe), audio, rendering and safety.
+- **Brings in films made in code (new).** An HTML, CSS or GSAP film becomes an editable After Effects project: real text, shapes, glows, eased keyframes and one null per 3D move. [How it works](#films-made-in-code).
 - **Takes turns.** A lock file keeps two AI apps from sending commands to After Effects at the same time.
 
 ## Install
@@ -66,7 +67,7 @@ npx -y @motionby-jeske/ae-mcp@latest configure vscode
 ```
 Use only the line for the app you use.
 
-**Compact or full mode?** All 156 tools are listed individually only in full mode. Cursor, Windsurf and VS Code limit how many tools one server can show, so the lines above set up **compact mode**: about 23 core tools. Your AI switches groups of tools on with `tool_packs`, and can run any tool by name with `ae_do` (`ae_tools` lists them). Nothing is missing. Claude Desktop and Claude Code get all 156 directly.
+**Compact or full mode?** All 159 tools are listed individually only in full mode. Cursor, Windsurf and VS Code limit how many tools one server can show, so the lines above set up **compact mode**: about 25 core tools. Your AI switches groups of tools on with `tool_packs`, and can run any tool by name with `ae_do` (`ae_tools` lists them). Nothing is missing. Claude Desktop and Claude Code get all 159 directly.
 
 To list all tools in Cursor, Windsurf or VS Code, add `--full` (some apps may hide tools past their limit):
 
@@ -102,6 +103,19 @@ Open a new chat and ask in your own words:
 > Add a lower third with my name and "Video Editor", in olive green.
 
 > Make a ball hop over the title, then check if everything is centered.
+
+## Films made in code
+Did your AI make a film in HTML, CSS, GSAP or WebGL? Bring it into After Effects and edit it by hand. Three steps, and your AI does them for you:
+
+1. `export_film` plays the film and takes it apart.
+2. `build_from_scene` rebuilds it in After Effects.
+3. `check_film` compares the result with the original film, side by side and with a score.
+
+**What you can edit afterwards:** text (when the font is installed), movements with a few eased keyframes, one null per moving 3D group, panels and buttons as shape layers, glows and shadows as their own layer, moving drawings, counters, and scene wipes as animated masks. Anything After Effects cannot draw the same way stays a picture or a small transparent movie, so the look does not change.
+
+**What you need:** Node.js, [Playwright](https://playwright.dev) in the film's folder (`npm install playwright`, then `npx playwright install chromium`) and [ffmpeg](https://ffmpeg.org). An HTML film must be playable by time: a `window.seek(seconds)` function, GSAP or CSS animations.
+
+**Good to know:** new in 0.10.0 and tested on a Mac, on pieces of a few seconds. Start with a short piece, not the whole film. WebGL films only work when they are made with the engine this was built for; HTML films work best. Try: "Bring the first 3 seconds of /path/to/film.html into After Effects and check it."
 
 ## Updates
 
